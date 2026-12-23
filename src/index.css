@@ -1,0 +1,304 @@
+/* ===== 기본 설정 ===== */
+:root {
+  --bg: #faf6f1;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #7a6a5c;
+  --primary: #6f4e37;
+  --primary-hover: #5a3f2d;
+  --border: #e6dccf;
+  --danger: #c0392b;
+  --star: #d9a441;
+  --radius: 10px;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 16px;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+/* ===== 레이아웃 (헤더 / 본문) ===== */
+header {
+  background: var(--primary);
+}
+
+header nav {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  gap: 20px;
+}
+
+header nav a {
+  color: #f5ebe0;
+  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+header nav a:hover {
+  text-decoration: none;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+header nav a.active {
+  color: #fff;
+  border-color: #fff;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ===== 버튼 ===== */
+button {
+  font: inherit;
+  cursor: pointer;
+  color: #fff;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button[data-variant='danger'] {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+button[data-variant='danger']:hover:not(:disabled) {
+  background: #a53125;
+}
+
+/* ===== 원산지 필터 (div 그룹) ===== */
+div[role='group'] {
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+div[role='group'] button {
+  color: var(--primary);
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+div[role='group'] button:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+div[role='group'] button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+div[role='group'] button[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+/* ===== 별점 ===== */
+span[aria-label^='별점'] {
+  color: var(--star);
+  letter-spacing: 2px;
+}
+
+span[role='group'] button {
+  color: var(--star);
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+span[role='group'] button:hover:not(:disabled) {
+  background: none;
+  transform: scale(1.15);
+}
+
+/* ===== 리뷰 카드 목록 ===== */
+main ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+main ul > li a {
+  display: block;
+  height: 100%;
+  padding: 16px;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+main ul > li a:hover {
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(60, 40, 20, 0.12);
+  transform: translateY(-2px);
+}
+
+main ul > li p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ===== 상세 ===== */
+article {
+  max-width: 640px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+article > p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.actions a {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.actions a:hover {
+  text-decoration: none;
+  background: var(--bg);
+}
+
+/* ===== 폼 ===== */
+form {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+form label,
+form > div > span:not([role='group']) {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+form > button {
+  align-self: flex-start;
+}
+
+/* ===== 상태 메시지 (로딩 / 에러 / 빈 상태) ===== */
+p[role='alert'] {
+  margin: 6px 0 0;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+div[role='alert'] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  color: var(--danger);
+  background: #fdf0ee;
+  border: 1px solid #f3c9c2;
+  border-radius: var(--radius);
+}
+
+div[role='alert'] p {
+  margin: 0;
+}
+
+p[role='status'] {
+  padding: 24px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+section > p {
+  color: var(--muted);
+}
