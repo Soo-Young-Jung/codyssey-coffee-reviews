@@ -3,7 +3,7 @@
 마셔 본 커피를 원산지별로 기록하고 관리하는 React SPA입니다.
 React 컴포넌트·상태·이벤트·비동기 렌더링 흐름을 학습하기 위해 만들었습니다.
 
-- 배포 URL: (배포 후 입력)
+- 배포 URL: https://codyssey-coffee-reviews.vercel.app/
 - GitHub: https://github.com/Soo-Young-Jung/codyssey-coffee-reviews
 
 ## 기술 스택
