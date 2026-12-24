@@ -20,6 +20,8 @@ React 컴포넌트·상태·이벤트·비동기 렌더링 흐름을 학습하�
 - 원산지별 필터
 - 폼 입력 검증, 제출 중 상태, 요청 실패 안내
 - 로딩 / 에러 / 빈 상태의 공통 컴포넌트 처리
+- 등록/수정/삭제 성공 시 알림(Toast) 표시
+- 목록의 리뷰 개수와 평균 별점 표시
 
 ## 라우트
 
@@ -37,14 +39,15 @@ React 컴포넌트·상태·이벤트·비동기 렌더링 흐름을 학습하�
 ```
 src/
 ├─ pages/        라우트 단위 화면
-├─ components/   재사용 UI 컴포넌트
-├─ hooks/        커스텀 훅 (useReviews, useReviewDetail, useReviewMutations)
+├─ components/   재사용 UI 컴포넌트 (Layout, Button, Input, Select, RatingStars,
+│                ReviewCard, ReviewList, ReviewForm, ReviewStats, OriginFilter,
+│                Toast, Loading, ErrorState, EmptyState)
+├─ context/      NotificationContext, NotificationProvider (전역 알림)
+├─ hooks/        useReviews, useReviewDetail, useReviewMutations, useNotification
 ├─ lib/          Supabase 클라이언트, 상수
 ├─ types/        타입 정의
 ├─ App.tsx       라우트 정의
 └─ main.tsx
-supabase/
-└─ schema.sql    테이블 생성 SQL
 ```
 
 ## 실행 방법
@@ -87,3 +90,15 @@ npm run dev
 - **상태 위치**: 입력값은 `ReviewForm`, 목록·상세 데이터와 로딩/에러 상태는 커스텀 훅, 필터 선택값은 `ReviewListPage`가 가집니다.
 - **데이터 흐름**: 필터 클릭 → `origin` state 변경 → `useReviews`의 `useEffect` 의존성 변경 → 재조회 → 목록 렌더링.
 - **폼 재사용**: `ReviewForm`을 등록/수정 화면이 `initialValues` 유무로 공유합니다.
+
+## 보너스 과제
+
+| 과제 | 적용 내용 |
+|---|---|
+| 전역 상태 | `NotificationContext`로 성공 알림을 앱 전체에서 사용. Provider를 라우터 바깥에 두어 페이지 이동 후에도 알림이 유지됨 |
+| 성능 최적화 | `useMemo`(평균 별점 계산), `React.memo`(`ReviewCard`), `useCallback`/`useMemo`(Context `value` 고정) |
+| 인증 | 적용하지 않음 |
+
+## 참고
+
+데이터베이스는 Supabase 무료 플랜이라, 시연이 끝난 뒤에는 프로젝트가 일시중지되어 데이터가 조회되지 않을 수 있습니다.
