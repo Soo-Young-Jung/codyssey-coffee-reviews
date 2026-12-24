@@ -5,12 +5,14 @@ import ReviewForm from '../components/ReviewForm'
 import { useReviewDetail } from '../hooks/useReviewDetail'
 import { useReviewMutations } from '../hooks/useReviewMutations'
 import type { ReviewInput } from '../types/review'
+import { useNotification } from '../hooks/useNotification'
 
 function ReviewEditPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { review, loading, error, refetch } = useReviewDetail(id)
   const { update, submitting, error: submitError } = useReviewMutations()
+  const { notify } = useNotification()
 
   if (loading) return <Loading />
   if (error) return <ErrorState message={error} onRetry={refetch} />
@@ -19,6 +21,7 @@ function ReviewEditPage() {
   const handleSubmit = async (values: ReviewInput) => {
     const ok = await update(review.id, values)
     if (ok) {
+      notify('리뷰가 수정되었습니다.')
       navigate(`/reviews/${review.id}`)
     }
   }
