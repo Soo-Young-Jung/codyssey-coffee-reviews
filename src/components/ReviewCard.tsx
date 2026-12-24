@@ -1,4 +1,4 @@
-// ReviewCard.tsx
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import type { Review } from '../types/review'
 import RatingStars from './RatingStars'
@@ -8,6 +8,7 @@ type ReviewCardProps = {
 }
 
 function ReviewCard({ review }: ReviewCardProps) {
+
   return (
     <li>
       <Link to={`/reviews/${review.id}`}>
@@ -19,4 +20,4 @@ function ReviewCard({ review }: ReviewCardProps) {
   )
 }
 
-export default ReviewCard
+export default memo(ReviewCard)

@@ -5,12 +5,14 @@ import Loading from '../components/Loading'
 import RatingStars from '../components/RatingStars'
 import { useReviewDetail } from '../hooks/useReviewDetail'
 import { useReviewMutations } from '../hooks/useReviewMutations'
+import { useNotification } from '../hooks/useNotification'
 
 function ReviewDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { review, loading, error, refetch } = useReviewDetail(id)
   const { remove, submitting, error: deleteError } = useReviewMutations()
+  const { notify } = useNotification()
 
   if (loading) return <Loading />
   if (error) return <ErrorState message={error} onRetry={refetch} />
@@ -20,6 +22,7 @@ function ReviewDetailPage() {
     if (!window.confirm('이 리뷰를 삭제할까요?')) return
     const ok = await remove(review.id)
     if (ok) {
+      notify('리뷰가 삭제되었습니다.')
       navigate('/reviews')
     }
   }
